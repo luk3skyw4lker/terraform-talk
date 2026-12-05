@@ -43,6 +43,21 @@ bash workshop/checar-ambiente.sh
 
 Tudo ✅? Pronto para o workshop. Algum ❌? A mensagem diz o que fazer.
 
+### O editor do Cloud Shell
+
+Para ler e escrever os arquivos `.tf`, use o editor que vem no Cloud Shell
+(parecido com o VS Code, com árvore de arquivos e destaque de sintaxe). Na pasta
+do repositório, rode:
+
+```bash
+cloudshell workspace .
+```
+
+ou clique em **Abrir editor** na barra do Cloud Shell. O editor fica em cima e o
+terminal embaixo: salve o arquivo no editor e rode os comandos no terminal. Para
+abrir um arquivo específico: `cloudshell edit terraform/iam.tf`. Se preferir,
+`nano` e `vim` também estão instalados.
+
 ### Instalar o Terraform
 
 Se o `checar-ambiente.sh` reclamar do Terraform (não instalado ou versão

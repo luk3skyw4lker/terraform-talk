@@ -21,7 +21,8 @@ banco. Se alguém invadir um serviço, o estrago fica limitado.
 Repare também que o agente não usa nenhuma chave de API: o Cloud Run entrega
 a identidade da service account para o código automaticamente.
 
-> ⏸️ **Pausa:** digite você mesmo um terceiro recurso em `iam.tf`, sem copiar:
+> ⏸️ **Pausa:** abra o `iam.tf` no editor (`cloudshell edit iam.tf`, ou pela
+> árvore de arquivos) e digite você mesmo um terceiro recurso, sem copiar:
 > um `google_project_iam_member` que dá `roles/logging.logWriter` para o
 > `agent-sa`. Rode `terraform plan` e veja o `+ create`. (Pode aplicar ou
 > apagar depois; não muda nada no workshop.)
