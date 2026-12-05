@@ -3,7 +3,7 @@
 Repositório do workshop. Em 50 minutos, cada participante cria no próprio
 projeto do Google Cloud toda a infraestrutura de uma aplicação com IA usando
 Terraform: Artifact Registry, Cloud Run, service accounts, Firestore e um agente
-feito com o ADK (Agent Development Kit) usando o Gemini pela Vertex AI.
+feito com o ADK 2.0 (Agent Development Kit) usando o Gemini pela Vertex AI.
 
 👉 **Comece pelo guia: [workshop/README.md](workshop/README.md)**
 
@@ -11,7 +11,7 @@ feito com o ADK (Agent Development Kit) usando o Gemini pela Vertex AI.
 
 ```
 src/api/        API pública em Go (Fiber)
-src/agent/      agente de IA em Go (ADK + Gemini na Vertex AI)
+src/agent/      agente de IA em Go (ADK 2.0 + Gemini na Vertex AI)
 terraform/      toda a infraestrutura no Google Cloud
 cloudbuild.yaml build das imagens no Cloud Build
 workshop/       guia passo a passo

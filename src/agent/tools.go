@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"google.golang.org/adk/agent"
+	"google.golang.org/adk/v2/agent"
 )
 
 // DeploymentInfo descreve onde o agente está rodando.
@@ -17,7 +17,7 @@ type DeploymentInfo struct {
 // deploymentInfo é a ferramenta (tool) que o agente pode chamar quando alguém
 // pergunta onde ou como ele está rodando. O Cloud Run preenche K_SERVICE e
 // K_REVISION; o Terraform preenche REGION e o projeto.
-func deploymentInfo(_ agent.ToolContext, _ struct{}) (DeploymentInfo, error) {
+func deploymentInfo(_ agent.Context, _ struct{}) (DeploymentInfo, error) {
 	service := os.Getenv("K_SERVICE")
 	if service == "" {
 		service = "local (fora do Cloud Run)"

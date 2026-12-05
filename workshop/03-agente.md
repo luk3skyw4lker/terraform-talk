@@ -11,11 +11,11 @@ git checkout step-3
 terraform apply
 ```
 
-## O agente (ADK)
+## O agente (ADK 2.0)
 
 O código está em `src/agent/`. Vale olhar dois arquivos:
 
-- `agent.go`: o agente do **ADK (Agent Development Kit)**: um modelo Gemini,
+- `agent.go`: o agente do **ADK 2.0 (Agent Development Kit)**, versão para Go: um modelo Gemini,
   uma instrução ("responda em português, sobre Google Cloud e Terraform…") e
   uma **ferramenta**.
 - `tools.go`: a ferramenta `deployment_info`. Quando alguém pergunta "onde você

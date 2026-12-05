@@ -5,7 +5,7 @@ Cloud, toda a infraestrutura de uma aplicação com inteligência artificial,
 usando só Terraform. Partindo de um projeto vazio, vamos criar juntos o
 registro de containers, os serviços no Cloud Run, as permissões com o mínimo de
 acesso necessário, o banco de dados Firestore e um agente de IA feito com o
-Agent Development Kit (ADK) do Google, conectado ao Gemini pela Vertex AI. No
+Agent Development Kit (ADK 2.0) do Google, conectado ao Gemini pela Vertex AI. No
 final, você sai com uma URL pública funcionando, entendendo o papel de cada
 peça, e com um repositório para refazer tudo em casa.
 
@@ -21,7 +21,7 @@ Cloud Shell.
                  │  POST /ask {"question": "..."}
                  │  guarda perguntas e respostas no Firestore (GET /history)
                  │
-                 └──HTTP + token──▶ agent (Cloud Run, privado, ADK em Go)
+                 └──HTTP + token──▶ agent (Cloud Run, privado, ADK 2.0 em Go)
                                        └──▶ Gemini pela Vertex AI
 ```
 
