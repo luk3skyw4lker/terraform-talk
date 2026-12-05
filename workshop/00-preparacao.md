@@ -5,6 +5,20 @@
 
 ## 1. Conta e faturamento
 
+> **No DevFest Recife 2026 (5/12):** o evento dá créditos do Google Cloud para a
+> turma. Resgate **antes de abrir o Cloud Shell**, com uma conta **@gmail.com
+> pessoal** (contas Google Workspace não funcionam). Valem só hoje, até as 20h.
+>
+> - Link principal: <https://g.dev/credits/devfest-recife-1>
+> - Reserva (se der erro ou se você já resgatou):
+>   <https://g.dev/credits/gdg-recife-2-bkp>
+> - Passo a passo oficial: <https://goo.gle/gcpcredits-en>
+>
+> O resgate cria uma conta de faturamento com os créditos. Ao criar o projeto
+> (item 3), escolha essa conta; num projeto já criado, troque em
+> **Faturamento → Alterar conta de faturamento**. Com os créditos, pule o
+> item 2.
+
 1. Use uma **conta Google pessoal (Gmail)**. Contas de empresa ou faculdade
    costumam ter regras que bloqueiam a URL pública que vamos criar.
 2. Entre em <https://console.cloud.google.com> e ative o teste gratuito
