@@ -51,6 +51,16 @@ curl -s -X POST localhost:8080/ask -H 'content-type: application/json' -d '{"que
 Projetos novos têm uma cota pequena do Gemini. Espere um minuto e tente de
 novo. A infraestrutura está certa, é só o limite de uso.
 
+Continua? Troque o modelo por um mais leve. O modelo é só uma variável, então
+o Terraform cria uma revisão nova do agente com o valor novo:
+
+```bash
+terraform apply -var gemini_model=gemini-3.1-flash-lite
+```
+
+O mesmo vale se aparecer `"erro ao gerar resposta"`: o modelo pode não estar
+liberado no seu projeto.
+
 > ⏸️ **Pausa:** desenhe no papel o caminho de uma pergunta: quem chama quem,
 > com qual service account e com qual permissão. Compare com o diagrama no
 > [README](README.md).

@@ -22,7 +22,7 @@ func main() {
 
 	model := os.Getenv("GEMINI_MODEL")
 	if model == "" {
-		model = "gemini-3.1-flash-lite"
+		model = "gemini-4-hydrogen"
 	}
 	// Local do endpoint da Vertex AI. "global" tem os modelos Gemini mais novos.
 	location := os.Getenv("GOOGLE_CLOUD_LOCATION")

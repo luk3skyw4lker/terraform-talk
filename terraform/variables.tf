@@ -15,7 +15,7 @@ variable "region" {
 variable "gemini_model" {
   description = "Modelo do Gemini usado pelo agente"
   type        = string
-  default     = "gemini-3.1-flash-lite"
+  default     = "gemini-4-hydrogen"
 }
 
 variable "image_tag" {

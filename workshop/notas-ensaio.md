@@ -23,7 +23,8 @@ Total de espera somando os applies: ~4 min. O build de ~5 min cabe na explicaç�
   chamar o agente (passo 3) são criadas bem antes
   da primeira pergunta.
 - **Modelo:** `gemini-2.5-flash` não existe mais na Vertex AI. Usamos
-  `gemini-3.1-flash-lite` no endpoint `global`.
+  `gemini-4-hydrogen` (Gemini 4) no endpoint `global`. Ele não existe em
+  `us-central1`: o endpoint precisa ser `global`.
 - **Segundo apply do zero** (depois do destroy) funcionou sem nenhum passo manual,
   inclusive recriando o Firestore.
 - O agente sem token responde **403**: só a API consegue chamá-lo.
