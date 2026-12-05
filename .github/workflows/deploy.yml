@@ -1,27 +1,54 @@
+# Deploy automático a cada push na main, sem chaves (Workload Identity Federation).
+# Só roda depois que você configurar as variáveis do repositório:
+# veja workshop/06-ci-para-casa.md.
 name: Deploy
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
     paths:
-      - 'terraform/**'
-      - 'src/**'
-      - 'go.mod'
-      - 'go.sum'
-      - 'Dockerfile'
+      - "terraform/**"
+      - "src/**"
+      - "go.mod"
+      - "go.sum"
+      - "cloudbuild.yaml"
+  workflow_dispatch:
 
 permissions:
   contents: read
-  id-token: write
+  id-token: write # necessário para pedir o token OIDC do GitHub
 
 jobs:
   deploy:
+    if: vars.GCP_PROJECT_ID != ''
     runs-on: ubuntu-latest
+    env:
+      PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+      REGION: us-central1
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
-      - name: Deploy
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_CI_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - uses: hashicorp/setup-terraform@v3
+
+      - name: Build das imagens (tag = commit)
         run: |
-          terraform init
-          terraform apply -auto-approve
+          gcloud builds submit --project "$PROJECT_ID" --config cloudbuild.yaml \
+            --substitutions=_REGION=$REGION,_REPO=workshop,_TAG=${{ github.sha }} .
+
+      - name: Terraform apply
+        working-directory: terraform
+        run: |
+          terraform init -backend-config=bucket=${{ vars.TF_STATE_BUCKET }}
+          terraform apply -auto-approve -input=false \
+            -var project_id="$PROJECT_ID" \
+            -var region="$REGION" \
+            -var image_tag=${{ github.sha }} \
+            -var enable_ci=true \
+            -var github_repo=${{ github.repository }}
