@@ -3,7 +3,7 @@
 # Aqui o state fica num bucket do Cloud Storage, passado no `terraform init`.
 
 terraform {
-  required_version = ">= 1.9"
+  required_version = ">= 1.5" # o Cloud Shell pode vir com uma versão antiga
 
   required_providers {
     google = {

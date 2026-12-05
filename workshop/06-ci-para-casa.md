@@ -15,6 +15,13 @@ fork, no seu projeto do Google Cloud.
 
 ## 2. Ligue o módulo de CI
 
+O módulo de CI está na branch `main` (as branches `step-*` não têm o
+`ci.tf`). Volte para ela:
+
+```bash
+git checkout main
+```
+
 No `terraform/terraform.tfvars`, acrescente:
 
 ```hcl
@@ -55,6 +62,9 @@ Crie estas quatro (são variáveis, não secrets: nenhuma delas é sigilosa):
 | `GCP_CI_SERVICE_ACCOUNT` | a saída `ci_service_account` |
 | `TF_STATE_BUCKET` | `<seu-projeto>-tfstate` |
 
+O GitHub desliga os workflows em forks novos: abra a aba **Actions** do seu
+fork e clique em **I understand my workflows, go ahead and enable them**.
+
 Enquanto `GCP_PROJECT_ID` não existir, o workflow é pulado. Por isso o
 repositório original não tenta fazer deploy em lugar nenhum.
 
@@ -77,8 +87,9 @@ Também dá para rodar na mão: aba **Actions → Deploy → Run workflow**.
   `github_repo` não bate com o nome do seu fork (maiúsculas contam). Corrija
   no `terraform.tfvars` e rode `terraform apply`. A permissão também pode
   levar alguns minutos para propagar.
-- **O workflow nem aparece rodando:** confira se a variável `GCP_PROJECT_ID`
-  foi criada na aba *Variables*, não em *Secrets*.
+- **O workflow nem aparece rodando:** confira se os workflows foram ativados
+  na aba *Actions* do fork e se a variável `GCP_PROJECT_ID` foi criada na aba
+  *Variables*, não em *Secrets*.
 - **Recriar depois de um `destroy`:** o Google guarda um pool apagado por
   30 dias e não deixa criar outro com o mesmo ID nesse período. Restaure o
   antigo com

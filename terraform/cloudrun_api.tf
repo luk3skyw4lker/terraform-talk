@@ -36,14 +36,6 @@ resource "google_cloud_run_v2_service" "api" {
   ]
 }
 
-# Só a service account da API pode chamar o agente.
-resource "google_cloud_run_v2_service_iam_member" "api_calls_agent" {
-  name     = google_cloud_run_v2_service.agent.name
-  location = var.region
-  role     = "roles/run.invoker"
-  member   = "serviceAccount:${google_service_account.api.email}"
-}
-
 # Qualquer pessoa na internet pode chamar a API.
 resource "google_cloud_run_v2_service_iam_member" "api_public" {
   name     = google_cloud_run_v2_service.api.name

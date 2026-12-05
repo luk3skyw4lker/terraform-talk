@@ -19,7 +19,8 @@ Total de espera somando os applies: ~4 min. O build de ~5 min cabe na explicaç�
 - **Propagação de IAM:** logo depois do apply, a API pode responder
   `"o agente não respondeu, tente novamente"` por 1 a 4 minutos. As permissões
   novas demoram para valer. É só esperar e tentar de novo. No workshop isso quase
-  não aparece, porque as permissões do agente são criadas no passo 2, bem antes
+  aparece, porque as permissões do agente (passo 2) e a permissão da API para
+  chamar o agente (passo 3) são criadas bem antes
   da primeira pergunta.
 - **Modelo:** `gemini-2.5-flash` não existe mais na Vertex AI. Usamos
   `gemini-3.1-flash-lite` no endpoint `global`.

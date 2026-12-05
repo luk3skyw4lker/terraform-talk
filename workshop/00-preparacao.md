@@ -17,7 +17,7 @@
 ## 2. Abra o Cloud Shell
 
 No console, clique no ícone **>_** (Ativar Cloud Shell) no canto superior
-direito. O Cloud Shell já vem com `gcloud`, `terraform` e `git`.
+direito. O Cloud Shell já vem com `gcloud` e `git` (e às vezes com o `terraform`).
 
 ```bash
 git clone https://github.com/luk3skyw4lker/terraform-talk.git
@@ -28,6 +28,22 @@ bash workshop/checar-ambiente.sh
 ```
 
 Tudo ✅? Pronto para o workshop. Algum ❌? A mensagem diz o que fazer.
+
+### Instalar o Terraform
+
+Se o `checar-ambiente.sh` reclamar do Terraform (não instalado ou versão
+antiga), instale no Cloud Shell. Fica na sua pasta pessoal, que o Cloud Shell
+guarda entre sessões:
+
+```bash
+mkdir -p ~/bin && cd ~/bin
+curl -sSLo tf.zip https://releases.hashicorp.com/terraform/1.14.3/terraform_1.14.3_linux_amd64.zip
+unzip -o tf.zip terraform && rm tf.zip
+export PATH=~/bin:$PATH
+echo 'export PATH=~/bin:$PATH' >> ~/.bashrc
+cd ~/terraform-talk
+terraform version
+```
 
 ---
 

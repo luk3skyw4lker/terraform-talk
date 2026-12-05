@@ -30,8 +30,9 @@ curl -s $API/history
 
 Abra a URL da API no navegador e mande para alguém do lado testar!
 
-> Recebeu `"o agente não respondeu, tente novamente"`? A permissão nova da API
-> leva de 1 a 4 minutos para valer. Espere e tente de novo.
+> Recebeu `"o agente não respondeu, tente novamente"`? Permissões novas levam
+> de 1 a 4 minutos para valer (a da API foi criada no passo 3). Espere e tente
+> de novo.
 
 ### Se der erro ao criar o `api_public`
 

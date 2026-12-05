@@ -17,7 +17,13 @@ if [ -n "$PROJECT" ]; then
   [ "$BILLING" = "True" ]; check "Faturamento habilitado (ative em Console → Faturamento)" $?
 fi
 
-command -v terraform >/dev/null 2>&1; check "Terraform instalado ($(terraform version 2>/dev/null | head -1))" $?
+if command -v terraform >/dev/null 2>&1; then
+  TFV=$(terraform version 2>/dev/null | head -1 | sed -E 's/^Terraform v//')
+  TFMIN=$(printf '%s\n' 1.5.0 "$TFV" | sort -V | head -1)
+  [ "$TFMIN" = "1.5.0" ]; check "Terraform $TFV (precisa de 1.5 ou mais nova; veja \"Instalar o Terraform\" em workshop/00-preparacao.md)" $?
+else
+  check "Terraform instalado (veja \"Instalar o Terraform\" em workshop/00-preparacao.md)" 1
+fi
 
 ACCOUNT=$(gcloud config get account 2>/dev/null)
 case "$ACCOUNT" in

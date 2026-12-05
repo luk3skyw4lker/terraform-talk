@@ -28,6 +28,11 @@ O código está em `src/agent/`. Vale olhar dois arquivos:
 agente com a service account `agent-sa` e as variáveis de ambiente (projeto,
 região, modelo).
 
+No mesmo arquivo, o `api_calls_agent` dá à `api-sa` o papel `run.invoker` só
+neste serviço: a API (do passo 4) vai ser a única identidade, além de você,
+que pode chamar o agente. Criamos agora porque permissões novas demoram alguns
+minutos para valer.
+
 O agente é **privado**. Teste:
 
 ```bash
