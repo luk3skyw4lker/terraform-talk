@@ -29,3 +29,25 @@ Total de espera somando os applies: ~4 min. O build de ~5 min cabe na explicaç�
   inclusive recriando o Firestore.
 - O agente sem token responde **403**: só a API consegue chamá-lo.
 - Pergunta vazia na API responde **400**.
+- **`$PROJECT_ID` vazio:** a variável só existe na sessão do terminal. Se o
+  Cloud Shell reiniciar (ficou ocioso), o bucket vira `gs://-tfstate` e o
+  comando falha. Rode de novo o `export PROJECT_ID=$(gcloud config get project)`.
+
+## Roteiro dos slides (50 min)
+
+| Tempo | Slide |
+|---|---|
+| até 1:00 | Créditos do Google Cloud (QR na tela enquanto a sala entra) |
+| 0:20–1:00 | Sobre mim |
+| 1:00–4:50 | Problema, Terraform, conceitos, a aplicação, ADK 2.0, "17 recursos" |
+| 4:50–5:20 | Antes de começar (conta, créditos, projeto, console aberto) |
+| 5:20–5:30 | Citação: vá para o terminal |
+| 5:30–7:30 | Configurar o Cloud Shell (`git clone`, `gcloud config set project`, `export PROJECT_ID`, `checar-ambiente.sh`) |
+| 7:30–10:00 | Passo 0: state remoto e `terraform init` |
+| 10:00–18:00 | Passo 1: APIs e Artifact Registry, build em segundo plano |
+| 18:00–26:00 | Passo 2: service accounts e permissões |
+| 26:00–35:00 | Passo 3: agente no Cloud Run |
+| 35:00–43:00 | Passo 4: Firestore e API pública |
+| 43:00–47:00 | Encerramento: `terraform destroy` e bucket do state |
+| 47:00–47:45 | Para casa: CI sem chaves |
+| 47:45–50:00 | Fechamento e perguntas |
