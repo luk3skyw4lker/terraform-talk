@@ -1,0 +1,18 @@
+# Build das duas imagens no Cloud Build (ninguém precisa de Docker na máquina).
+# Uso: gcloud builds submit --config cloudbuild.yaml --substitutions=_REGION=us-central1,_REPO=workshop .
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-f", "src/api/Dockerfile", "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/api:${_TAG}", "."]
+    waitFor: ["-"]
+  - name: gcr.io/cloud-builders/docker
+    args: ["build", "-f", "src/agent/Dockerfile", "-t", "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/agent:${_TAG}", "."]
+    waitFor: ["-"]
+images:
+  - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/api:${_TAG}"
+  - "${_REGION}-docker.pkg.dev/$PROJECT_ID/${_REPO}/agent:${_TAG}"
+substitutions:
+  _REGION: us-central1
+  _REPO: workshop
+  _TAG: latest
+options:
+  logging: CLOUD_LOGGING_ONLY
