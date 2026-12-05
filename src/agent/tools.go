@@ -16,7 +16,7 @@ type DeploymentInfo struct {
 
 // deploymentInfo é a ferramenta (tool) que o agente pode chamar quando alguém
 // pergunta onde ou como ele está rodando. O Cloud Run preenche K_SERVICE e
-// K_REVISION; o Terraform preenche região e projeto.
+// K_REVISION; o Terraform preenche REGION e o projeto.
 func deploymentInfo(_ agent.ToolContext, _ struct{}) (DeploymentInfo, error) {
 	service := os.Getenv("K_SERVICE")
 	if service == "" {
@@ -25,7 +25,7 @@ func deploymentInfo(_ agent.ToolContext, _ struct{}) (DeploymentInfo, error) {
 	return DeploymentInfo{
 		Service:  service,
 		Revision: os.Getenv("K_REVISION"),
-		Region:   os.Getenv("GOOGLE_CLOUD_LOCATION"),
+		Region:   os.Getenv("REGION"),
 		Project:  os.Getenv("GOOGLE_CLOUD_PROJECT"),
 	}, nil
 }

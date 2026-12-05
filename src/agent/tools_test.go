@@ -5,7 +5,8 @@ import "testing"
 func TestDeploymentInfoReadsEnv(t *testing.T) {
 	t.Setenv("K_SERVICE", "agent")
 	t.Setenv("K_REVISION", "agent-00001-abc")
-	t.Setenv("GOOGLE_CLOUD_LOCATION", "us-central1")
+	t.Setenv("GOOGLE_CLOUD_LOCATION", "global")
+	t.Setenv("REGION", "us-central1")
 	t.Setenv("GOOGLE_CLOUD_PROJECT", "meu-projeto")
 
 	got, err := deploymentInfo(nil, struct{}{})

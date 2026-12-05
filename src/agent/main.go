@@ -22,10 +22,15 @@ func main() {
 
 	model := os.Getenv("GEMINI_MODEL")
 	if model == "" {
-		model = "gemini-2.5-flash"
+		model = "gemini-3.1-flash-lite"
+	}
+	// Local do endpoint da Vertex AI. "global" tem os modelos Gemini mais novos.
+	location := os.Getenv("GOOGLE_CLOUD_LOCATION")
+	if location == "" {
+		location = "global"
 	}
 
-	a, err := newCloudAgent(ctx, mustEnv("GOOGLE_CLOUD_PROJECT"), mustEnv("GOOGLE_CLOUD_LOCATION"), model)
+	a, err := newCloudAgent(ctx, mustEnv("GOOGLE_CLOUD_PROJECT"), location, model)
 	if err != nil {
 		log.Fatalf("erro ao criar o agente: %v", err)
 	}
