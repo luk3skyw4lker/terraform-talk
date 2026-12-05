@@ -1,0 +1,6 @@
+.superpowers/
+.terraform/
+*.tfstate*
+terraform/terraform.tfvars
+/api
+/agent
