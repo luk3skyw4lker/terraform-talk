@@ -9,3 +9,8 @@ output "agent_url" {
   description = "URL do agente (privada: precisa de token)"
   value       = google_cloud_run_v2_service.agent.uri
 }
+
+output "api_url" {
+  description = "URL pública da API"
+  value       = google_cloud_run_v2_service.api.uri
+}
