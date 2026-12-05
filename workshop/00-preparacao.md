@@ -1,0 +1,67 @@
+# Passo 0: Preparação
+
+> **Faça isto antes do workshop** (leva uns 10 minutos). No dia, só vamos
+> conferir que está tudo pronto.
+
+## 1. Conta e faturamento
+
+1. Use uma **conta Google pessoal (Gmail)**. Contas de empresa ou faculdade
+   costumam ter regras que bloqueiam a URL pública que vamos criar.
+2. Entre em <https://console.cloud.google.com> e ative o teste gratuito
+   (pede um cartão, mas os créditos cobrem tudo; este workshop custa centavos).
+3. Crie um projeto novo, por exemplo `workshop-terraform`. Anote o **ID do
+   projeto** (aparece embaixo do nome, algo como `workshop-terraform-123456`).
+4. Confira se o projeto está ligado a uma conta de faturamento em
+   **Faturamento → Minhas contas de faturamento**.
+
+## 2. Abra o Cloud Shell
+
+No console, clique no ícone **>_** (Ativar Cloud Shell) no canto superior
+direito. O Cloud Shell já vem com `gcloud`, `terraform` e `git`.
+
+```bash
+git clone https://github.com/luk3skyw4lker/terraform-talk.git
+cd terraform-talk
+git checkout step-0
+gcloud config set project SEU_PROJECT_ID
+bash workshop/checar-ambiente.sh
+```
+
+Tudo ✅? Pronto para o workshop. Algum ❌? A mensagem diz o que fazer.
+
+---
+
+## No dia: state remoto e `terraform init`
+
+O Terraform guarda num arquivo, o **state**, tudo o que ele já criou. Vamos
+guardar esse arquivo num bucket do Cloud Storage, para não perder nada se o
+Cloud Shell reiniciar.
+
+O bucket do state é a única coisa que criamos fora do Terraform: ele precisa
+existir antes do Terraform rodar (o problema do ovo e da galinha).
+
+```bash
+export PROJECT_ID=$(gcloud config get project)
+gcloud storage buckets create gs://$PROJECT_ID-tfstate --location=us-central1
+
+cd terraform
+cp terraform.tfvars.example terraform.tfvars
+sed -i "s/seu-projeto-aqui/$PROJECT_ID/" terraform.tfvars
+
+terraform init -backend-config="bucket=$PROJECT_ID-tfstate"
+terraform plan
+```
+
+O `plan` deve dizer **No changes**: ainda não descrevemos nenhum recurso.
+
+### Os arquivos deste passo
+
+- `versions.tf`: o **provider** `google` (com qual nuvem o Terraform conversa)
+  e o **backend** `gcs` (onde fica o state).
+- `variables.tf`: as entradas (`project_id`, `region`…). O mesmo código serve
+  para qualquer projeto.
+- `terraform.tfvars`: os valores das variáveis para o **seu** projeto (não vai
+  para o git).
+
+> ⏸️ **Pausa:** anote o ciclo que vamos repetir o workshop todo:
+> **escrever → `terraform plan` → `terraform apply`**.
